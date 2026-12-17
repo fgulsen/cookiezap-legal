@@ -1,0 +1,38 @@
+{
+    "vendorUrl": "https://www.civicuk.com/cookie-control/",
+    "name": "civic-cookie-control",
+    "prehideSelectors": ["#ccc-module,#ccc-overlay,#ccc"],
+    "detectCmp": [{ "exists": "#ccc-module,#ccc-notify" }],
+    "detectPopup": [{ "visible": "#ccc" }, { "visible": "#ccc-module,#ccc-notify" }],
+    "optOut": [
+        {
+            "if": { "visible": ".ccc-reject-button" },
+            "then": [{ "waitForThenClick": ".ccc-reject-button" }],
+            "else": [
+                {
+                    "if": {
+                        "exists": "#ccc-notify .ccc-notify-buttons .ccc-notify-button:not(.ccc-accept-button):not(.ccc-reject-button)"
+                    },
+                    "then": [
+                        {
+                            "waitForThenClick": "#ccc-notify .ccc-notify-buttons .ccc-notify-button:not(.ccc-accept-button):not(.ccc-reject-button)"
+                        },
+                        { "waitForVisible": "#ccc-module" }
+                    ]
+                },
+                {
+                    "if": { "visible": ".ccc-reject-button" },
+                    "then": [{ "waitForThenClick": ".ccc-reject-button" }],
+                    "else": [
+                        {
+                            "if": { "exists": "#ccc-dismiss-button" },
+                            "then": [{ "waitForThenClick": "#ccc-dismiss-button" }],
+                            "else": [{ "waitForThenClick": "#ccc-close" }]
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "optIn": [{ "waitForThenClick": "#ccc-recommended-settings,#ccc-notify-accept,.ccc-accept-button" }]
+}

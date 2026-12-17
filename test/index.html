@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CookieZap Self-Test</title>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; background: #0d1730; color: #f8fafc; }
+    body.no-scroll { overflow: hidden; }
+    main { max-width: 560px; margin: 0 auto; padding: 32px 20px; min-height: 1800px; }
+    .status { padding: 18px; border-radius: 16px; background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.18); }
+    .status.ok { background: rgba(94, 234, 212, 0.16); border-color: #5eead4; }
+    #onetrust-banner-sdk { position: fixed; left: 16px; right: 16px; bottom: 16px; background: #1e293b; color: #fff; padding: 18px; border-radius: 16px; box-shadow: 0 12px 32px rgba(0,0,0,0.4); z-index: 2000; }
+    #onetrust-banner-sdk button { margin-top: 10px; margin-right: 8px; padding: 9px 14px; border: 0; border-radius: 8px; font-weight: 700; }
+  </style>
+</head>
+<body class="no-scroll">
+  <main>
+    <h1>CookieZap Safari Self-Test</h1>
+    <div id="status-box" class="status">
+      <strong id="status-title">Checking CookieZap Extension…</strong>
+      <p id="status-body">If this banner stays visible, enable CookieZap in Safari Extensions and set Website Access to "Always Allow on Every Website", then reload this page.</p>
+    </div>
+
+    <section id="gpc-card" class="status" style="margin-top: 16px;">
+      <strong>GPC is a request; CookieZap presses Reject</strong>
+      <p id="gpc-status" style="margin: 8px 0 6px; font-size: 14px; color: #cbd5e1;">Checking browser Global Privacy Control signal…</p>
+      <p style="margin: 0; font-size: 13px; color: #94a3b8;">Global Privacy Control only asks participating US sites not to sell or share data — it does not dismiss EU/GDPR banners. CookieZap actively clicks Reject and repairs scroll locks. Manage Safari privacy options in <strong>iOS Settings → Apps → Safari</strong> (or <strong>Settings → Safari</strong> on iOS 17).</p>
+    </section>
+  </main>
+
+  <div id="onetrust-consent-sdk">
+    <div id="onetrust-banner-sdk">
+      <strong>Test Cookie Consent Banner</strong>
+      <p>CookieZap should automatically click Reject and restore scrolling on this page.</p>
+      <button id="onetrust-accept-btn-handler" type="button">Accept All</button>
+      <button id="onetrust-reject-all-handler" type="button">Reject All</button>
+    </div>
+  </div>
+
+  <script>
+    function showProtected() {
+      const box = document.getElementById("status-box");
+      box.classList.add("ok");
+      document.getElementById("status-title").textContent = "✅ CookieZap is protecting this browser";
+      document.getElementById("status-body").textContent = "Auto-reject and scroll repair are active. You can return to the CookieZap app now.";
+    }
+
+    document.getElementById("onetrust-reject-all-handler").addEventListener("click", () => {
+      document.getElementById("onetrust-banner-sdk").style.display = "none";
+      showProtected();
+    });
+
+    if (document.documentElement.getAttribute("data-cookiezap-active") === "1") {
+      showProtected();
+    }
+    window.addEventListener("cookiezap:active", showProtected);
+
+    const gpcEl = document.getElementById("gpc-status");
+    if (gpcEl) {
+      gpcEl.textContent = navigator.globalPrivacyControl === true
+        ? "Browser GPC signal: ON (request sent — CookieZap still presses Reject on banners)."
+        : "Browser GPC signal: Not active in this browser — CookieZap actively clicks Reject for you.";
+    }
+  </script>
+</body>
+</html>

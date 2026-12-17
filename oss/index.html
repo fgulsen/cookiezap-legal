@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CookieZap — Open-Source Notices (MPL-2.0)</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; background: #070B12; color: #F1F5F9; margin: 0; padding: 40px 20px; line-height: 1.65; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { color: #5EEAD4; margin-bottom: 4px; }
+  h2 { color: #E2E8F0; margin-top: 28px; }
+  p, li { color: #CBD5E1; }
+  a { color: #5EEAD4; }
+  .meta { color: #94A3B8; font-size: 0.9rem; margin-bottom: 24px; }
+  .box { background: #0F172A; border: 1px solid #1E293B; border-radius: 14px; padding: 20px; margin: 20px 0; }
+  code { background: #1E293B; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  footer { margin-top: 40px; color: #64748B; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Open-Source Notices</h1>
+  <p class="meta">App: CookieZap: Safari Shield (v1.1+) &middot; Publisher: EF Company</p>
+
+  <div class="box">
+    <strong>DuckDuckGo Autoconsent (v19.2.0)</strong><br>
+    License: <a href="./autoconsent-v19.2.0/LICENSE">Mozilla Public License 2.0 (MPL-2.0)</a><br>
+    Upstream repository: <a href="https://github.com/duckduckgo/autoconsent/tree/v19.2.0" target="_blank" rel="noopener">github.com/duckduckgo/autoconsent (v19.2.0)</a>
+  </div>
+
+  <h2>MPL-2.0 Source Availability</h2>
+  <p>CookieZap uses CMP consent-rejection rule definitions from <strong>DuckDuckGo Autoconsent v19.2.0</strong>, licensed under the Mozilla Public License, v. 2.0. In accordance with Section 3 of the MPL-2.0, the full license text, the exact file CookieZap ships, and the upstream source files it was derived from are provided below.</p>
+
+  <h3>File distributed inside CookieZap (Source Code Form)</h3>
+  <ul>
+    <li><a href="./cookiezap-bundled/autoconsent-rules.js"><code>autoconsent-rules.js</code></a> — the rules file bundled in the CookieZap Safari Web Extension. It is a modified version of the upstream rules: rules are combined into one file, a <code>tier</code> field is added, and some selectors are adapted or added for Safari on iOS. These modifications are also licensed under MPL-2.0.</li>
+  </ul>
+
+  <h3>Upstream source files (unmodified)</h3>
+  <ul>
+    <li><a href="./autoconsent-v19.2.0/LICENSE"><code>autoconsent-v19.2.0/LICENSE</code></a> (MPL-2.0 full text)</li>
+    <li><a href="./autoconsent-v19.2.0/rules/autoconsent/axeptio.json"><code>rules/autoconsent/axeptio.json</code></a></li>
+    <li><a href="./autoconsent-v19.2.0/rules/autoconsent/borlabs.json"><code>rules/autoconsent/borlabs.json</code></a></li>
+    <li><a href="./autoconsent-v19.2.0/rules/autoconsent/civic-cookie-control.json"><code>rules/autoconsent/civic-cookie-control.json</code></a></li>
+    <li><a href="./autoconsent-v19.2.0/rules/autoconsent/complianz-banner.json"><code>rules/autoconsent/complianz-banner.json</code></a></li>
+    <li><a href="./autoconsent-v19.2.0/rules/autoconsent/complianz-optin.json"><code>rules/autoconsent/complianz-optin.json</code></a></li>
+    <li><a href="./autoconsent-v19.2.0/rules/autoconsent/consentmanager-ncmp.json"><code>rules/autoconsent/consentmanager-ncmp.json</code></a></li>
+    <li><a href="./autoconsent-v19.2.0/rules/autoconsent/cookiebot-be.json"><code>rules/autoconsent/cookiebot-be.json</code></a></li>
+    <li><a href="./autoconsent-v19.2.0/rules/autoconsent/cookieyes.json"><code>rules/autoconsent/cookieyes.json</code></a></li>
+    <li><a href="./autoconsent-v19.2.0/rules/autoconsent/didomi.json"><code>rules/autoconsent/didomi.json</code></a></li>
+    <li><a href="./autoconsent-v19.2.0/rules/autoconsent/iubenda.json"><code>rules/autoconsent/iubenda.json</code></a></li>
+    <li><a href="./autoconsent-v19.2.0/rules/autoconsent/ketch.json"><code>rules/autoconsent/ketch.json</code></a></li>
+    <li><a href="./autoconsent-v19.2.0/rules/autoconsent/osano.json"><code>rules/autoconsent/osano.json</code></a></li>
+    <li><a href="./autoconsent-v19.2.0/rules/autoconsent/quantcast.json"><code>rules/autoconsent/quantcast.json</code></a></li>
+    <li><a href="./autoconsent-v19.2.0/rules/autoconsent/sourcepoint-top.json"><code>rules/autoconsent/sourcepoint-top.json</code></a></li>
+    <li><a href="./autoconsent-v19.2.0/rules/autoconsent/termly.json"><code>rules/autoconsent/termly.json</code></a></li>
+    <li><a href="./autoconsent-v19.2.0/rules/autoconsent/transcend.json"><code>rules/autoconsent/transcend.json</code></a></li>
+    <li><a href="./autoconsent-v19.2.0/rules/autoconsent/trustarc-newcm.json"><code>rules/autoconsent/trustarc-newcm.json</code></a></li>
+    <li><a href="./autoconsent-v19.2.0/rules/autoconsent/usercentrics-api.json"><code>rules/autoconsent/usercentrics-api.json</code></a></li>
+  </ul>
+
+  <h2>Other Open-Source Filter Lists</h2>
+  <p>CookieZap's native Safari Content Blocker rules also compile open-source cosmetic filter lists (EasyList Cookie / Fanboy Annoyances, GPL-3.0 / CC-BY-SA-3.0) into WebKit JSON rules at build time.</p>
+
+  <footer>&copy; 2026 EF Company. All rights reserved. &middot; <a href="../index.html">Home</a> &middot; <a href="../privacy-policy.html">Privacy Policy</a> &middot; <a href="../terms.html">Terms of Use</a> &middot; <a href="../support.html">Support</a></footer>
+</div>
+</body>
+</html>
