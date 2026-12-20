@@ -1,0 +1,11 @@
+{
+  "schema_version": 2,
+  "version": "202612201243",
+  "url": "https://fgulsen.github.io/cookiezap-legal/rules/v2/bundle-202612201243.json",
+  "sha256": "8ef09a6546d73cea051112f2df5b2a2190ab7f5d73e5fcb3d89982ccd151ee82",
+  "size": 3317629,
+  "signature": "FeCIdgFvi3Zb6lr7Q7gpOmFc+BzZno0wWXLvVraVZMFSg3YGNjDeLEGuIJNco1O1AQS2lpJXN9R5Oox4XbdjBg==",
+  "key_id": "cz-2026-12",
+  "min_app_build": 0,
+  "published_at": "2026-12-20T12:49:38Z"
+}
