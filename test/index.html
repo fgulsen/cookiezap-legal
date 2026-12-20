@@ -20,6 +20,7 @@
     <div id="status-box" class="status">
       <strong id="status-title">Checking CookieZap Extension…</strong>
       <p id="status-body">If this banner stays visible, enable CookieZap in Safari Extensions and set Website Access to "Always Allow on Every Website", then reload this page.</p>
+      <p style="margin: 12px 0 0;"><a id="back-link" href="cookiezap://setup" style="display: inline-block; padding: 10px 16px; border-radius: 12px; background: #5eead4; color: #042f2e; font-weight: 700; text-decoration: none;">Back to CookieZap setup</a></p>
     </div>
 
     <section id="gpc-card" class="status" style="margin-top: 16px;">
@@ -44,6 +45,7 @@
       box.classList.add("ok");
       document.getElementById("status-title").textContent = "✅ CookieZap is protecting this browser";
       document.getElementById("status-body").textContent = "Auto-reject and scroll repair are active. You can return to the CookieZap app now.";
+      document.getElementById("back-link").textContent = "Return to CookieZap";
     }
 
     document.getElementById("onetrust-reject-all-handler").addEventListener("click", () => {
