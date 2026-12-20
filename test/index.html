@@ -12,6 +12,15 @@
     .status.ok { background: rgba(94, 234, 212, 0.16); border-color: #5eead4; }
     #onetrust-banner-sdk { position: fixed; left: 16px; right: 16px; bottom: 16px; background: #1e293b; color: #fff; padding: 18px; border-radius: 16px; box-shadow: 0 12px 32px rgba(0,0,0,0.4); z-index: 2000; }
     #onetrust-banner-sdk button { margin-top: 10px; margin-right: 8px; padding: 9px 14px; border: 0; border-radius: 8px; font-weight: 700; }
+    #help-steps li { font-size: 15px; line-height: 1.35; }
+    #help-steps .n { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 50%; background: #5eead4; color: #042f2e; font-weight: 800; font-size: 13px; }
+    .mock { margin-top: 8px; border-radius: 12px; background: rgba(255,255,255,.08); overflow: hidden; font-size: 14px; }
+    .mock.bar { display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-radius: 999px; }
+    .mock .ring { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 2.5px solid #5eead4; border-radius: 50%; font-weight: 800; }
+    .mock .row { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .mock .row.hl { outline: 2px solid #5eead4; outline-offset: -3px; border-radius: 10px; font-weight: 700; }
+    .mock .sw { margin-left: auto; width: 38px; height: 22px; border-radius: 999px; background: #22c55e; position: relative; }
+    .mock .sw::after { content: ""; position: absolute; right: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
   </style>
 </head>
 <body class="no-scroll">
@@ -22,6 +31,19 @@
       <p id="status-body">If this banner stays visible, enable CookieZap in Safari Extensions and set Website Access to "Always Allow on Every Website", then reload this page.</p>
       <p style="margin: 12px 0 0;"><a id="back-link" href="cookiezap://setup" style="display: inline-block; padding: 10px 16px; border-radius: 12px; background: #5eead4; color: #042f2e; font-weight: 700; text-decoration: none;">Back to CookieZap setup</a></p>
     </div>
+
+    <section id="help-card" class="status" style="margin-top: 16px; display: none; border: 2px solid #5eead4;">
+      <strong id="help-title">The CookieZap web extension is not running on this page yet</strong>
+      <ol id="help-steps" style="margin: 10px 0 0; padding-left: 0; list-style: none; display: grid; gap: 12px;">
+        <li><span class="n">1</span><span id="h1">Tap the menu button next to the address</span>
+          <div class="mock bar"><span class="ring">&#9776;</span><span>fgulsen.github.io</span><span style="margin-left:auto;opacity:.6">&#8635;</span></div></li>
+        <li><span class="n">2</span><span id="h2">Tap “Manage Extensions” and turn CookieZap on</span>
+          <div class="mock"><div class="row hl">&#129513; <span id="m1">Manage Extensions</span> <span style="margin-left:auto">&#128072;</span></div><div class="row">CookieZap <span class="sw"></span></div></div></li>
+        <li><span class="n">3</span><span id="h3">Tap the CookieZap icon, then “Always Allow on Every Website”</span>
+          <div class="mock"><div class="row" style="opacity:.6" id="m2">Allow for One Day</div><div class="row hl"><span id="m3">Always Allow on Every Website</span> <span style="margin-left:auto">&#128072;</span></div></div></li>
+        <li><span class="n">4</span><span id="h4">Reload this page</span></li>
+      </ol>
+    </section>
 
     <section id="gpc-card" class="status" style="margin-top: 16px;">
       <strong>GPC is a request; CookieZap presses Reject</strong>
@@ -57,6 +79,29 @@
       showProtected();
     }
     window.addEventListener("cookiezap:active", showProtected);
+
+    // If the web extension has not marked this page after 4 s, show the visual help.
+    let cookieZapOK = document.documentElement.getAttribute("data-cookiezap-active") === "1";
+    window.addEventListener("cookiezap:active", () => { cookieZapOK = true; const h = document.getElementById("help-card"); if (h) h.style.display = "none"; });
+    setTimeout(() => {
+      if (cookieZapOK || document.documentElement.getAttribute("data-cookiezap-active") === "1") return;
+      if ((navigator.language || "").toLowerCase().startsWith("tr")) {
+        const t = {
+          "help-title": "CookieZap web uzantısı bu sayfada henüz çalışmıyor",
+          h1: "Adresin yanındaki menü düğmesine dokun", h2: "“Uzantıları Yönet”e dokun ve CookieZap’i aç",
+          h3: "CookieZap simgesine dokun, sonra “Tüm Web Sitelerinde Her Zaman İzin Ver”", h4: "Bu sayfayı yenile",
+          m1: "Uzantıları Yönet", m2: "Bir Gün İzin Ver", m3: "Tüm Web Sitelerinde Her Zaman İzin Ver",
+          "status-body": "Aşağıdaki adımları izle, sonra bu sayfayı yenile.", "back-link": "CookieZap kurulumuna dön"
+        };
+        for (const [id, text] of Object.entries(t)) { const el = document.getElementById(id); if (el) el.textContent = text; }
+      }
+      document.getElementById("status-title").textContent = (navigator.language || "").toLowerCase().startsWith("tr")
+        ? "⚠️ CookieZap uzantısının izni eksik" : "⚠️ CookieZap needs one more permission";
+      if (!(navigator.language || "").toLowerCase().startsWith("tr")) {
+        document.getElementById("status-body").textContent = "Follow the steps below, then reload this page.";
+      }
+      document.getElementById("help-card").style.display = "block";
+    }, 4000);
 
     const gpcEl = document.getElementById("gpc-status");
     if (gpcEl) {
