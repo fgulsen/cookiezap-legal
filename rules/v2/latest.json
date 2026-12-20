@@ -1,11 +1,12 @@
 {
   "schema_version": 2,
-  "version": "202612201243",
-  "url": "https://fgulsen.github.io/cookiezap-legal/rules/v2/bundle-202612201243.json",
-  "sha256": "8ef09a6546d73cea051112f2df5b2a2190ab7f5d73e5fcb3d89982ccd151ee82",
-  "size": 3317629,
-  "signature": "FeCIdgFvi3Zb6lr7Q7gpOmFc+BzZno0wWXLvVraVZMFSg3YGNjDeLEGuIJNco1O1AQS2lpJXN9R5Oox4XbdjBg==",
+  "version": "202612201329",
+  "url": "https://fgulsen.github.io/cookiezap-legal/rules/v2/bundle-202612201329.json",
+  "sha256": "cb9eeb70bde6332d8691221f7f35610c62d74a2df70704ce780aabf852aa401b",
+  "size": 3318052,
+  "signature": "dNIjzhcThFRf6sjorXWiVHAn2vzIJcR+b48ZzYH2G4LBFFrq0bXRt3DFB7Ifq1aYcjibDPGRH5ZBk6WpZSzaBg==",
   "key_id": "cz-2026-12",
   "min_app_build": 0,
-  "published_at": "2026-12-20T12:49:38Z"
+  "rollout_percent": 100,
+  "published_at": "2026-12-20T13:31:58Z"
 }
