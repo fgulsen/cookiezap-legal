@@ -71,8 +71,8 @@
     }
 
     document.getElementById("onetrust-reject-all-handler").addEventListener("click", () => {
+      // A tap by hand proves nothing about CookieZap: the page turns green only on the extension's own mark.
       document.getElementById("onetrust-banner-sdk").style.display = "none";
-      showProtected();
     });
 
     if (document.documentElement.getAttribute("data-cookiezap-active") === "1") {

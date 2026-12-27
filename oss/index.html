@@ -21,7 +21,7 @@
 <body>
 <div class="wrap">
   <h1>Open-Source Notices</h1>
-  <p class="meta">App: CookieZap: Safari Shield (v1.1+) &middot; Publisher: EF Company</p>
+  <p class="meta">App: CookieZap: Cookie Banner Block (v1.1+) &middot; Publisher: EF Company</p>
 
   <div class="box">
     <strong>DuckDuckGo Autoconsent (v19.2.0)</strong><br>
@@ -66,7 +66,11 @@
   </ul>
 
   <h2>Other Open-Source Filter Lists</h2>
-  <p>CookieZap's native Safari Content Blocker rules also compile open-source cosmetic filter lists (EasyList Cookie / Fanboy Annoyances, GPL-3.0 / CC-BY-SA-3.0) into WebKit JSON rules at build time.</p>
+  <p>CookieZap's native Safari Content Blocker rules also compile open-source cosmetic filter lists into WebKit JSON rules at build time:</p>
+  <ul>
+    <li><strong>EasyList Cookie List</strong> and <strong>Fanboy's Annoyance List</strong> &mdash; by the EasyList authors, <a href="https://easylist.to/" target="_blank" rel="noopener">easylist.to</a>. Used under the <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 3.0 Unported licence (CC BY-SA 3.0)</a>.</li>
+  </ul>
+  <p>Changes made: rules that Safari cannot run are left out, and the rest are converted to WebKit content-blocker JSON and split into several files. The converted rule files derived from these lists are distributed under the same licence, CC BY-SA 3.0. This covers the rule data only, not CookieZap's application code.</p>
 
   <footer>&copy; 2026 EF Company. All rights reserved. &middot; <a href="../index.html">Home</a> &middot; <a href="../privacy-policy.html">Privacy Policy</a> &middot; <a href="../terms.html">Terms of Use</a> &middot; <a href="../support.html">Support</a></footer>
 </div>
